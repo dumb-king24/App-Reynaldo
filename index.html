@@ -556,7 +556,7 @@
       background: #fff1f2;
       border-style: solid;
       border-color: #fecdd3;
-      opacity: 0.82;
+      opacity: 0.9;
     }
 
     .coupon-tag {
@@ -591,7 +591,7 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .btn-redeem:hover:not(:disabled) {
+    .btn-redeem:hover {
       background: var(--rose-primary);
       color: white;
     }
@@ -599,7 +599,6 @@
     .coupon.redeemed .btn-redeem {
       background: #e11d48;
       color: white;
-      cursor: default;
     }
 
     /* Modal para Cartas y Fotos */
@@ -913,8 +912,7 @@
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
-    // Si tienes muchas fotos en una carpeta ./fotos/1.jpg, 2.jpg..., puedes poner TOTAL_CARPETA_FOTOS > 0
-    const TOTAL_CARPETA_FOTOS = 0; // Ej: pon 20 si tienes ./fotos/1.jpg a ./fotos/20.jpg
+    const TOTAL_CARPETA_FOTOS = 0;
 
     const carpetaFotos = Array.from({ length: TOTAL_CARPETA_FOTOS }, (_, i) => ({
       img: `./fotos/${i + 1}.jpg`,
@@ -1111,7 +1109,6 @@
         </div>
       `).join('');
 
-      // Galería de hartas fotos
       const tags = ['Todas', ...new Set(appData.gallery.map(item => item.tag).filter(Boolean))];
       if (!tags.includes(activeGalleryTag)) activeGalleryTag = 'Todas';
       document.getElementById('gallery-filters').innerHTML = tags.map(t => `
@@ -1139,8 +1136,8 @@
             <h4 class="coupon-title" data-coupon-idx="${idx}">${c.title}</h4>
             <p class="coupon-desc" data-coupon-idx="${idx}">${c.desc}</p>
           </div>
-          <button class="btn-redeem" ${c.redeemed ? 'disabled' : ''} onclick="redeemCoupon(${idx})">
-            ${c.redeemed ? '✓ Canjeado con amor' : 'Canjear vale ❤️'}
+          <button class="btn-redeem" onclick="redeemCoupon(${idx})">
+            ${c.redeemed ? '✓ Canjeado (clic para descanjear)' : 'Canjear vale ❤️'}
           </button>
         </div>
       `).join('');
@@ -1224,10 +1221,11 @@
 
     function redeemCoupon(index) {
       if (isEditMode) return;
-      appData.coupons[index].redeemed = true;
+      const nextState = !appData.coupons[index].redeemed;
+      appData.coupons[index].redeemed = nextState;
       saveData();
       renderAll();
-      launchConfetti();
+      if (nextState) launchConfetti();
     }
 
     function openLetter(index) {
