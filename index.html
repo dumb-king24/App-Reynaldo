@@ -12,7 +12,6 @@
       --bg-cream: #fff9fa;
       --bg-blush: #ffeef2;
       --rose-primary: #e11d48;
-      --rose-soft: #fb7185;
       --rose-pale: #ffe4e6;
       --text-dark: #2d161e;
       --text-muted: #7a525f;
@@ -126,9 +125,9 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 44px 20px 130px;
+      padding: 44px 20px 90px;
     }
 
     header.hero {
@@ -171,21 +170,7 @@
       letter-spacing: 0.1em;
       color: var(--rose-primary);
       font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .date-picker-wrapper {
-      display: none;
-      margin-bottom: 16px;
-    }
-
-    body.edit-mode .date-picker-wrapper { display: block; }
-
-    .date-picker-wrapper input {
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px solid #fda4af;
-      font-family: inherit;
+      margin-bottom: 14px;
     }
 
     .timer-grid {
@@ -250,128 +235,69 @@
       cursor: pointer;
       transition: transform 0.2s ease;
       text-align: center;
-      position: relative;
     }
 
     .envelope-card:hover { transform: translateY(-4px); }
-
     .envelope-icon { font-size: 2.3rem; margin-bottom: 10px; }
     .envelope-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 4px; }
     .envelope-card span { font-size: 0.84rem; color: var(--rose-primary); font-weight: 600; }
 
-    .polaroid-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-      margin-bottom: 56px;
-    }
-
-    .polaroid {
-      background: #fff;
-      padding: 12px 12px 20px;
-      border-radius: 8px;
-      box-shadow: 0 12px 28px rgba(45, 22, 30, 0.1);
-    }
-
-    .polaroid-img-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #ffe4e6;
-      border-radius: 6px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .polaroid-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .upload-label {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--rose-primary);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: none;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    }
-
-    body.edit-mode .upload-label { display: inline-block; }
-
-    .polaroid-caption {
-      font-family: 'Caveat', cursive;
-      font-size: 1.5rem;
-      text-align: center;
-      margin-top: 12px;
-    }
-
+    /* Álbum con muchas fotos */
     .album-wrapper {
       background: var(--card-bg);
       border-radius: var(--radius-lg);
-      padding: 26px 20px;
+      padding: 28px 20px;
       box-shadow: var(--shadow-soft);
       border: 1px solid #ffe4e6;
       margin-bottom: 56px;
     }
 
-    .album-count {
-      display: inline-block;
-      background: var(--rose-pale);
-      color: var(--rose-primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-top: 6px;
-    }
-
-    .album-add-bar {
-      display: none;
-      background: #fff5f7;
-      border: 2px dashed #fda4af;
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 20px;
-      gap: 10px;
+    .album-toolbar {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
-    body.edit-mode .album-add-bar { display: flex; }
-
-    .album-add-bar input[type="text"] {
-      flex: 1;
-      min-width: 150px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid #fda4af;
-      font-family: inherit;
-      font-size: 0.88rem;
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .btn-add-photo {
-      background: linear-gradient(135deg, #f43f5e, #e11d48);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
+    .filter-btn {
+      background: var(--bg-blush);
+      color: var(--text-dark);
+      border: 1px solid #fecdd3;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.86rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--rose-primary);
+      color: #ffffff;
+      border-color: var(--rose-primary);
+    }
+
+    .album-count {
+      background: var(--rose-pale);
+      color: var(--rose-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
     }
 
     .album-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
     }
 
     .album-item {
@@ -388,7 +314,10 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.3s ease;
     }
+
+    .album-item:hover img { transform: scale(1.06); }
 
     .album-overlay {
       position: absolute;
@@ -397,36 +326,14 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 10px;
+      padding: 9px;
       opacity: 0;
       transition: opacity 0.2s ease;
     }
 
     .album-item:hover .album-overlay { opacity: 1; }
-    .album-overlay span { color: #fff; font-size: 0.8rem; font-weight: 600; }
-    .album-overlay small { color: #fecdd3; font-size: 0.7rem; }
-
-    .btn-delete-photo {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: #e11d48;
-      color: #fff;
-      border: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
-      z-index: 3;
-    }
-
-    body.edit-mode .btn-delete-photo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .album-overlay span { color: #fff; font-size: 0.78rem; font-weight: 600; line-height: 1.25; }
+    .album-overlay small { color: #fecdd3; font-size: 0.68rem; }
 
     .coupons-grid {
       display: grid;
@@ -476,7 +383,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(30, 12, 18, 0.78);
+      background: rgba(30, 12, 18, 0.82);
       backdrop-filter: blur(5px);
       z-index: 900;
       display: flex;
@@ -519,14 +426,13 @@
     }
 
     .letter-paper h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--rose-primary); margin-bottom: 16px; }
-    .letter-body { font-family: 'Caveat', cursive; font-size: 1.6rem; line-height: 2.1rem; white-space: pre-wrap; margin-bottom: 18px; }
-    .letter-actions { display: flex; justify-content: flex-end; }
+    .letter-body { font-family: 'Caveat', cursive; font-size: 1.6rem; line-height: 2.1rem; white-space: pre-wrap; }
 
     .photo-lightbox {
       background: #fff;
       border-radius: 20px;
       padding: 16px 16px 20px;
-      max-width: 600px;
+      max-width: 640px;
       width: 100%;
       position: relative;
       text-align: center;
@@ -534,7 +440,7 @@
 
     .photo-lightbox img {
       width: 100%;
-      max-height: 65vh;
+      max-height: 68vh;
       object-fit: contain;
       border-radius: 12px;
       background: #fff5f7;
@@ -555,37 +461,6 @@
       cursor: pointer;
     }
 
-    .edit-fab {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 800;
-      background: var(--text-dark);
-      color: #fff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    body.edit-mode .edit-fab { background: #16a34a; }
-
-    /* Al hacer clic en un texto editable dentro de una tarjeta, no abrir la tarjeta */
-    body.edit-mode .editable-item {
-      outline: 2px dashed #fb7185;
-      outline-offset: 3px;
-      border-radius: 6px;
-      background: rgba(255, 228, 230, 0.45);
-      cursor: text;
-    }
-
     .confetti-piece {
       position: fixed;
       width: 10px;
@@ -603,7 +478,7 @@
 
     @media (max-width: 540px) {
       .timer-grid { grid-template-columns: repeat(2, 1fr); }
-      .album-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .album-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     }
   </style>
 </head>
@@ -615,24 +490,20 @@
     <div class="intro-card">
       <span class="intro-badge">Tengo una sorpresa para ti</span>
       <h1>Para la persona favorita de mi vida ❤️</h1>
-      <p>Preparé este pequeño rincón especial con algunos de nuestros recuerdos, cartas y sorpresas solo para ti.</p>
+      <p>Preparé este pequeño rincón especial con muchos de nuestros recuerdos, cartas y sorpresas solo para ti.</p>
       <button class="btn-open" onclick="openSurprise()">Abrir mi sorpresa ✨</button>
     </div>
   </div>
 
   <main class="container">
     <header class="hero">
-      <div class="hero-subtitle editable-item" data-key="heroSub"></div>
-      <h1 class="hero-title editable-item" data-key="heroTitle"></h1>
-      <p class="hero-desc editable-item" data-key="heroDesc"></p>
+      <div class="hero-subtitle" id="hero-sub"></div>
+      <h1 class="hero-title" id="hero-title"></h1>
+      <p class="hero-desc" id="hero-desc"></p>
     </header>
 
     <section class="counter-card">
       <div class="counter-label">Llevamos juntos</div>
-      <div class="date-picker-wrapper">
-        <label for="start-date" style="font-size: 0.85rem; color: var(--text-muted);">Fecha de inicio: </label>
-        <input type="date" id="start-date" />
-      </div>
       <div class="timer-grid">
         <div class="time-box"><span class="num" id="days">0</span><span class="lbl">Días</span></div>
         <div class="time-box"><span class="num" id="hours">0</span><span class="lbl">Horas</span></div>
@@ -649,28 +520,15 @@
       <div class="letters-grid" id="letters-container"></div>
     </section>
 
-    <section>
-      <div class="section-header">
-        <h2>Nuestros Favoritos</h2>
-        <p>Tres fotos especiales para nosotros</p>
-      </div>
-      <div class="polaroid-grid" id="polaroids-container"></div>
-    </section>
-
     <section class="album-wrapper">
       <div class="section-header">
-        <h2>Nuestro Álbum de Fotos 📸</h2>
-        <p>Toca cualquier foto para verla en grande</p>
-        <span class="album-count" id="album-count">0 recuerdos</span>
+        <h2>Nuestros Recuerdos 📸</h2>
+        <p>Filtra por etapa o toca cualquier foto para verla en grande</p>
       </div>
 
-      <div class="album-add-bar">
-        <input type="text" id="new-photo-caption" placeholder="Descripción del recuerdo" />
-        <input type="text" id="new-photo-date" placeholder="Fecha o lugar" />
-        <label class="btn-add-photo">
-          + Agregar fotos
-          <input type="file" id="album-file-input" accept="image/*" multiple hidden onchange="handleAlbumUpload(event)" />
-        </label>
+      <div class="album-toolbar">
+        <div class="filter-pills" id="filter-pills"></div>
+        <span class="album-count" id="album-count">0 fotos</span>
       </div>
 
       <div class="album-grid" id="album-container"></div>
@@ -687,12 +545,9 @@
 
   <div class="modal-backdrop" id="letter-modal" onclick="closeModalOnBackdrop(event, 'letter-modal')">
     <div class="letter-paper">
-      <button class="modal-close" onclick="closeLetter()">✕</button>
+      <button class="modal-close" onclick="closeModal('letter-modal')">✕</button>
       <h3 id="modal-title"></h3>
       <div class="letter-body" id="modal-body"></div>
-      <div class="letter-actions">
-        <button class="btn-redeem" id="btn-edit-letter" onclick="toggleLetterEdit()">Editar carta</button>
-      </div>
     </div>
   </div>
 
@@ -710,109 +565,77 @@
     </div>
   </div>
 
-  <button class="edit-fab" id="edit-toggle-btn" onclick="toggleEditMode()">
-    <span>✏️</span> <span id="edit-btn-text">Personalizar</span>
-  </button>
-
   <script>
-    // Imágenes SVG integradas (funcionan siempre, sin depender de internet ni archivos externos)
-    function makePlaceholderImg(title, sub, c1, c2) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-        <rect width="600" height="600" fill="url(#g)"/>
-        <circle cx="300" cy="240" r="85" fill="rgba(255,255,255,0.22)"/>
-        <path d="M300 282 C265 250 235 225 258 198 C274 180 294 192 300 206 C306 192 326 180 342 198 C365 225 335 250 300 282 Z" fill="#ffffff"/>
-        <text x="300" y="375" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="30" font-weight="bold">${title}</text>
-        <text x="300" y="415" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="20">${sub}</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    const defaultData = {
+    // =====================================================================
+    // 1. CONFIGURACIÓN GENERAL
+    // =====================================================================
+    const CONFIG = {
       startDate: '2024-11-15',
       heroSub: 'Para ti, con todo mi cariño',
-      heroTitle: 'Nuestra Historia Juntos',
-      heroDesc: 'Cada día a tu lado se convierte en mi recuerdo favorito. Gracias por tu sonrisa, tu compañía y por hacer que todo sea más bonito.',
-      letters: [
-        {
-          icon: '💌',
-          title: 'Cuando me extrañes',
-          subtitle: 'Ábreme primero',
-          body: 'Aunque no estemos en el mismo lugar en este segundo, quiero que recuerdes que siempre estás en mi mente. Cierra los ojos un momento, respira hondo y siente un abrazo enorme de mi parte. Te quiero muchísimo.'
-        },
-        {
-          icon: '✨',
-          title: 'Cuando tengas un día pesado',
-          subtitle: 'Para sacarte una sonrisa',
-          body: 'Sé que a veces el estudio o la rutina cansan, pero admiro demasiado todo el esfuerzo que le pones a tus metas. Eres increíble y estoy muy orgulloso de ti. Hoy te mereces descansar y que te consientan.'
-        },
-        {
-          icon: '🌙',
-          title: 'Lo que más amo de ti',
-          subtitle: 'Una pequeña confesión',
-          body: 'Amo cómo se iluminan tus ojos cuando hablas de algo que te gusta, tu forma de cuidarme y cómo logras que cualquier momento normal se vuelva especial solo por estar contigo.'
-        }
-      ],
-      polaroids: [
-        { img: makePlaceholderImg('Recuerdo 1', 'Sube tu foto aquí', '#fb7185', '#e11d48'), caption: 'Nuestro lugar favorito ❤️' },
-        { img: makePlaceholderImg('Recuerdo 2', 'Sube tu foto aquí', '#f472b6', '#db2777'), caption: 'Un día inolvidable juntos' },
-        { img: makePlaceholderImg('Recuerdo 3', 'Sube tu foto aquí', '#fda4af', '#f43f5e'), caption: 'Por muchos más momentos así' }
-      ],
-      album: [
-        { img: makePlaceholderImg('Foto #1', 'Álbum de recuerdos', '#fb7185', '#be123c'), caption: 'Nuestro primer recuerdo', date: 'Inicio' },
-        { img: makePlaceholderImg('Foto #2', 'Álbum de recuerdos', '#f472b6', '#9d174d'), caption: 'Tarde de risas juntos', date: 'Recuerdo' },
-        { img: makePlaceholderImg('Foto #3', 'Álbum de recuerdos', '#fb923c', '#e11d48'), caption: 'Siempre contigo', date: 'Hoy' }
-      ],
-      coupons: [
-        { tag: 'Vale #01', title: 'Cita con tu comida favorita', desc: 'Tú eliges el lugar o lo que pedimos, yo me encargo de todo.', redeemed: false },
-        { tag: 'Vale #02', title: 'Tarde de películas y regaloneo', desc: 'Maratón de tus películas o series favoritas con snacks incluidos.', redeemed: false },
-        { tag: 'Vale #03', title: 'Deseo libre a elección', desc: 'Válido por un panorama sorpresa o lo que tú quieras hacer.', redeemed: false }
-      ]
+      heroTitle: 'Nuestra Historia en Fotos',
+      heroDesc: 'Cada foto guarda un pedacito de lo que hemos vivido juntos. Gracias por cada momento a tu lado.'
     };
 
-    let appData = JSON.parse(localStorage.getItem('sorpresaPololaV4')) || defaultData;
-    let isEditMode = false;
-    let currentLetterIndex = null;
-    let isEditingLetter = false;
-    let currentAlbumIndex = 0;
+    // =====================================================================
+    // 2. CARGA RÁPIDA DE MUCHAS FOTOS (carpeta ./fotos/1.jpg, 2.jpg, ...)
+    // Cambia TOTAL_FOTOS al número total de fotos que pongas en ./fotos/
+    // =====================================================================
+    const TOTAL_FOTOS = 12; // Pon aquí cuántas fotos tienes (ej. 30, 50, 100)
+    const FOTO_EXT = 'jpg'; // 'jpg', 'jpeg', 'png' o 'webp'
 
-    function saveData() {
-      try {
-        localStorage.setItem('sorpresaPololaV4', JSON.stringify(appData));
-      } catch (e) {
-        alert('Se alcanzó el espacio máximo del navegador por el peso de las fotos. Intenta subir menos fotos o de menor tamaño.');
-      }
-    }
+    // Detalles opcionales para fotos específicas (el resto se genera solo)
+    const NOTAS_ESPECIALES = {
+      1: { caption: 'Donde empezó todo ❤️', tag: '2024', date: 'Noviembre 2024' },
+      2: { caption: 'Una de nuestras mejores tardes', tag: '2024', date: 'Diciembre 2024' },
+      6: { caption: 'Celebrando nuestro primer año', tag: '2025', date: 'Noviembre 2025' }
+    };
 
-    // Comprime imágenes en canvas para ahorrar espacio en localStorage y cargar rápido
-    function compressImageFile(file, callback) {
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const maxDim = 900;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/jpeg', 0.78));
-        };
-        img.src = e.target.result;
+    const ALBUM_FOTOS = Array.from({ length: TOTAL_FOTOS }, (_, i) => {
+      const num = i + 1;
+      const nota = NOTAS_ESPECIALES[num] || {};
+      return {
+        img: `./fotos/${num}.${FOTO_EXT}`,
+        caption: nota.caption || `Recuerdo #${num}`,
+        tag: nota.tag || (num <= 4 ? '2024' : num <= 8 ? '2025' : '2026'),
+        date: nota.date || ''
       };
-      reader.readAsDataURL(file);
-    }
+    });
+
+    // =====================================================================
+    // 3. CARTAS Y VALES
+    // =====================================================================
+    const LETTERS = [
+      {
+        icon: '💌',
+        title: 'Cuando me extrañes',
+        subtitle: 'Ábreme primero',
+        body: 'Aunque no estemos en el mismo lugar en este segundo, quiero que recuerdes que siempre estás en mi mente. Cierra los ojos un momento y siente un abrazo enorme de mi parte.'
+      },
+      {
+        icon: '✨',
+        title: 'Cuando tengas un día pesado',
+        subtitle: 'Para sacarte una sonrisa',
+        body: 'Sé que a veces la rutina cansa, pero admiro demasiado tu esfuerzo y quién eres. Hoy te mereces descansar y que te consientan.'
+      },
+      {
+        icon: '🌙',
+        title: 'Lo que más amo de ti',
+        subtitle: 'Una pequeña confesión',
+        body: 'Amo cómo haces que cualquier día normal se vuelva especial solo por compartirlo contigo.'
+      }
+    ];
+
+    const COUPONS = [
+      { tag: 'Vale #01', title: 'Cita con tu comida favorita', desc: 'Tú eliges qué comer o dónde ir.' },
+      { tag: 'Vale #02', title: 'Tarde de películas y regaloneo', desc: 'Maratón de tus pelis o series favoritas.' },
+      { tag: 'Vale #03', title: 'Deseo libre a elección', desc: 'Válido por un panorama sorpresa o lo que tú quieras.' }
+    ];
+
+    // =====================================================================
+    let redeemedState = JSON.parse(localStorage.getItem('valesCanjeados')) || {};
+    let activeTag = 'Todas';
+    let visiblePhotos = [...ALBUM_FOTOS];
+    let currentLightboxIndex = 0;
 
     function createFloatingHearts() {
       const container = document.getElementById('hearts-bg');
@@ -849,197 +672,101 @@
     }
 
     function updateTimer() {
-      const start = new Date(appData.startDate + 'T00:00:00');
-      const now = new Date();
-      const diff = Math.max(0, now - start);
-
+      const start = new Date(CONFIG.startDate + 'T00:00:00');
+      const diff = Math.max(0, new Date() - start);
       document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
       document.getElementById('hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
       document.getElementById('minutes').textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
       document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
 
-    function renderAll() {
-      document.querySelectorAll('.editable-item').forEach(el => {
-        const key = el.dataset.key;
-        if (appData[key] !== undefined) el.textContent = appData[key];
-      });
-
-      document.getElementById('start-date').value = appData.startDate;
-
-      document.getElementById('letters-container').innerHTML = appData.letters.map((l, idx) => `
-        <div class="envelope-card" onclick="handleLetterClick(event, ${idx})">
-          <div class="envelope-icon">${l.icon}</div>
-          <h3 class="letter-card-title" data-letter-idx="${idx}">${l.title}</h3>
-          <span class="letter-card-sub" data-letter-idx="${idx}">${l.subtitle} →</span>
-        </div>
+    function renderFilters() {
+      const tags = ['Todas', ...new Set(ALBUM_FOTOS.map(p => p.tag).filter(Boolean))];
+      document.getElementById('filter-pills').innerHTML = tags.map(tag => `
+        <button class="filter-btn ${activeTag === tag ? 'active' : ''}" onclick="setFilter('${tag}')">${tag}</button>
       `).join('');
+    }
 
-      document.getElementById('polaroids-container').innerHTML = appData.polaroids.map((p, idx) => `
-        <div class="polaroid">
-          <div class="polaroid-img-wrap">
-            <img src="${p.img}" alt="Recuerdo ${idx + 1}" />
-            <label class="upload-label">
-              📷 Cambiar foto
-              <input type="file" accept="image/*" hidden onchange="handlePolaroidUpload(event, ${idx})" />
-            </label>
-          </div>
-          <div class="polaroid-caption" data-polaroid-idx="${idx}">${p.caption}</div>
-        </div>
-      `).join('');
+    function setFilter(tag) {
+      activeTag = tag;
+      visiblePhotos = tag === 'Todas' ? [...ALBUM_FOTOS] : ALBUM_FOTOS.filter(p => p.tag === tag);
+      renderFilters();
+      renderAlbum();
+    }
 
-      document.getElementById('album-count').textContent = `${appData.album.length} recuerdos guardados`;
-      document.getElementById('album-container').innerHTML = appData.album.map((photo, idx) => `
-        <div class="album-item" onclick="handleAlbumClick(event, ${idx})">
-          <button class="btn-delete-photo" title="Eliminar foto" onclick="deleteAlbumPhoto(event, ${idx})">✕</button>
-          <img src="${photo.img}" alt="${photo.caption}" />
+    function renderAlbum() {
+      document.getElementById('album-count').textContent = `${visiblePhotos.length} fotos`;
+      document.getElementById('album-container').innerHTML = visiblePhotos.map((photo, idx) => `
+        <div class="album-item" onclick="openPhoto(${idx})">
+          <img src="${photo.img}" alt="${photo.caption}" loading="lazy" />
           <div class="album-overlay">
             <span>${photo.caption}</span>
-            <small>${photo.date || ''}</small>
+            <small>${photo.date || photo.tag || ''}</small>
           </div>
         </div>
       `).join('');
+    }
 
-      document.getElementById('coupons-container').innerHTML = appData.coupons.map((c, idx) => `
-        <div class="coupon ${c.redeemed ? 'redeemed' : ''}">
-          <div>
-            <div class="coupon-tag">${c.tag}</div>
-            <h4 class="coupon-title" data-coupon-idx="${idx}">${c.title}</h4>
-            <p class="coupon-desc" data-coupon-idx="${idx}">${c.desc}</p>
-          </div>
-          <button class="btn-redeem" ${c.redeemed ? 'disabled' : ''} onclick="redeemCoupon(${idx})">
-            ${c.redeemed ? '✓ Canjeado con amor' : 'Canjear vale ❤️'}
-          </button>
+    function renderLetters() {
+      document.getElementById('letters-container').innerHTML = LETTERS.map((l, idx) => `
+        <div class="envelope-card" onclick="openLetter(${idx})">
+          <div class="envelope-icon">${l.icon}</div>
+          <h3>${l.title}</h3>
+          <span>${l.subtitle} →</span>
         </div>
       `).join('');
-
-      applyEditableState();
     }
 
-    function handleLetterClick(event, idx) {
-      if (isEditMode) return;
-      openLetter(idx);
-    }
-
-    function handleAlbumClick(event, idx) {
-      if (isEditMode) return;
-      openPhoto(idx);
-    }
-
-    function handlePolaroidUpload(event, index) {
-      const file = event.target.files[0];
-      if (!file) return;
-      compressImageFile(file, (compressedDataUrl) => {
-        appData.polaroids[index].img = compressedDataUrl;
-        saveData();
-        renderAll();
-      });
-    }
-
-    function handleAlbumUpload(event) {
-      const files = Array.from(event.target.files);
-      if (!files.length) return;
-
-      const captionInput = document.getElementById('new-photo-caption');
-      const dateInput = document.getElementById('new-photo-date');
-      const baseCaption = captionInput.value.trim() || 'Recuerdo juntos ❤️';
-      const baseDate = dateInput.value.trim() || new Date().toLocaleDateString('es-CL', { month: 'long', year: 'numeric' });
-
-      files.forEach((file, i) => {
-        compressImageFile(file, (compressedDataUrl) => {
-          appData.album.push({
-            img: compressedDataUrl,
-            caption: files.length > 1 ? `${baseCaption} (${i + 1})` : baseCaption,
-            date: baseDate
-          });
-          saveData();
-          renderAll();
-        });
-      });
-
-      captionInput.value = '';
-      dateInput.value = '';
-      event.target.value = '';
-    }
-
-    function deleteAlbumPhoto(event, index) {
-      event.stopPropagation();
-      appData.album.splice(index, 1);
-      saveData();
-      renderAll();
+    function renderCoupons() {
+      document.getElementById('coupons-container').innerHTML = COUPONS.map((c, idx) => {
+        const isRedeemed = !!redeemedState[idx];
+        return `
+          <div class="coupon ${isRedeemed ? 'redeemed' : ''}">
+            <div>
+              <div class="coupon-tag">${c.tag}</div>
+              <h4>${c.title}</h4>
+              <p>${c.desc}</p>
+            </div>
+            <button class="btn-redeem" ${isRedeemed ? 'disabled' : ''} onclick="redeemCoupon(${idx})">
+              ${isRedeemed ? '✓ Canjeado con amor' : 'Canjear vale ❤️'}
+            </button>
+          </div>
+        `;
+      }).join('');
     }
 
     function redeemCoupon(index) {
-      if (isEditMode) return;
-      appData.coupons[index].redeemed = true;
-      saveData();
-      renderAll();
+      redeemedState[index] = true;
+      localStorage.setItem('valesCanjeados', JSON.stringify(redeemedState));
+      renderCoupons();
       launchConfetti();
     }
 
     function openLetter(index) {
-      currentLetterIndex = index;
-      isEditingLetter = false;
-      const letter = appData.letters[index];
-      const titleEl = document.getElementById('modal-title');
-      const bodyEl = document.getElementById('modal-body');
-      const editBtn = document.getElementById('btn-edit-letter');
-
-      titleEl.textContent = letter.title;
-      bodyEl.textContent = letter.body;
-      titleEl.contentEditable = 'false';
-      bodyEl.contentEditable = 'false';
-      editBtn.textContent = 'Editar carta';
-
+      const letter = LETTERS[index];
+      document.getElementById('modal-title').textContent = letter.title;
+      document.getElementById('modal-body').textContent = letter.body;
       document.getElementById('letter-modal').classList.add('active');
     }
 
-    function toggleLetterEdit() {
-      const titleEl = document.getElementById('modal-title');
-      const bodyEl = document.getElementById('modal-body');
-      const editBtn = document.getElementById('btn-edit-letter');
-
-      isEditingLetter = !isEditingLetter;
-      if (isEditingLetter) {
-        titleEl.contentEditable = 'true';
-        bodyEl.contentEditable = 'true';
-        bodyEl.focus();
-        editBtn.textContent = 'Guardar carta ✓';
-      } else {
-        titleEl.contentEditable = 'false';
-        bodyEl.contentEditable = 'false';
-        appData.letters[currentLetterIndex].title = titleEl.textContent.trim();
-        appData.letters[currentLetterIndex].body = bodyEl.textContent.trim();
-        saveData();
-        renderAll();
-        editBtn.textContent = 'Editar carta';
-      }
-    }
-
-    function closeLetter() {
-      if (isEditingLetter) toggleLetterEdit();
-      document.getElementById('letter-modal').classList.remove('active');
-    }
-
     function openPhoto(index) {
-      currentAlbumIndex = index;
+      currentLightboxIndex = index;
       updateLightbox();
       document.getElementById('photo-modal').classList.add('active');
     }
 
     function updateLightbox() {
-      const photo = appData.album[currentAlbumIndex];
+      const photo = visiblePhotos[currentLightboxIndex];
       if (!photo) return;
       document.getElementById('lightbox-img').src = photo.img;
       document.getElementById('lightbox-caption').textContent = photo.caption;
-      document.getElementById('lightbox-date').textContent = photo.date || '';
-      document.getElementById('lightbox-counter').textContent = `${currentAlbumIndex + 1} / ${appData.album.length}`;
+      document.getElementById('lightbox-date').textContent = photo.date || photo.tag || '';
+      document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${visiblePhotos.length}`;
     }
 
     function navigatePhoto(step) {
-      const total = appData.album.length;
-      if (!total) return;
-      currentAlbumIndex = (currentAlbumIndex + step + total) % total;
+      if (!visiblePhotos.length) return;
+      currentLightboxIndex = (currentLightboxIndex + step + visiblePhotos.length) % visiblePhotos.length;
       updateLightbox();
     }
 
@@ -1048,61 +775,25 @@
     }
 
     function closeModalOnBackdrop(e, id) {
-      if (e.target.id === id) {
-        if (id === 'letter-modal') closeLetter();
-        else closeModal(id);
-      }
+      if (e.target.id === id) closeModal(id);
     }
 
-    function toggleEditMode() {
-      isEditMode = !isEditMode;
-      document.body.classList.toggle('edit-mode', isEditMode);
-      document.getElementById('edit-btn-text').textContent = isEditMode ? 'Guardar cambios' : 'Personalizar';
-
-      if (!isEditMode) {
-        document.querySelectorAll('.editable-item').forEach(el => {
-          appData[el.dataset.key] = el.textContent.trim();
-        });
-        document.querySelectorAll('.letter-card-title').forEach(el => {
-          appData.letters[el.dataset.letterIdx].title = el.textContent.trim();
-        });
-        document.querySelectorAll('.letter-card-sub').forEach(el => {
-          appData.letters[el.dataset.letterIdx].subtitle = el.textContent.replace('→', '').trim();
-        });
-        document.querySelectorAll('.polaroid-caption').forEach(el => {
-          appData.polaroids[el.dataset.polaroidIdx].caption = el.textContent.trim();
-        });
-        document.querySelectorAll('.coupon-title').forEach(el => {
-          appData.coupons[el.dataset.couponIdx].title = el.textContent.trim();
-        });
-        document.querySelectorAll('.coupon-desc').forEach(el => {
-          appData.coupons[el.dataset.couponIdx].desc = el.textContent.trim();
-        });
-        saveData();
-        renderAll();
-      }
-      applyEditableState();
-    }
-
-    function applyEditableState() {
-      const targets = document.querySelectorAll(
-        '.editable-item, .letter-card-title, .letter-card-sub, .polaroid-caption, .coupon-title, .coupon-desc'
-      );
-      targets.forEach(el => {
-        el.contentEditable = isEditMode ? 'true' : 'false';
-      });
-    }
-
-    document.getElementById('start-date').addEventListener('change', (e) => {
-      if (e.target.value) {
-        appData.startDate = e.target.value;
-        saveData();
-        updateTimer();
-      }
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('photo-modal').classList.contains('active')) return;
+      if (e.key === 'ArrowRight') navigatePhoto(1);
+      if (e.key === 'ArrowLeft') navigatePhoto(-1);
+      if (e.key === 'Escape') closeModal('photo-modal');
     });
 
+    document.getElementById('hero-sub').textContent = CONFIG.heroSub;
+    document.getElementById('hero-title').textContent = CONFIG.heroTitle;
+    document.getElementById('hero-desc').textContent = CONFIG.heroDesc;
+
     createFloatingHearts();
-    renderAll();
+    renderLetters();
+    renderFilters();
+    renderAlbum();
+    renderCoupons();
     updateTimer();
     setInterval(updateTimer, 1000);
   </script>
