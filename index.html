@@ -1084,13 +1084,30 @@
     let filteredGallery = [];
     let lightboxIndex = 0;
 
-    function saveData() {
-      try {
-        localStorage.setItem('sorpresaPololaData', JSON.stringify(appData));
-      } catch (e) {
-        alert('El navegador alcanzó el límite de almacenamiento por el tamaño de las fotos. Usa rutas ./fotos/... o sube en tandas.');
-      }
-    }
+    const SUPABASE_URL = 'https://jqwxjtqkgqunyricztxm.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_QjIglehGPf5uuNQo2EYPhg_PNJeEOQQ';
+
+function saveData() {
+  try {
+    localStorage.setItem('sorpresaPololaData', JSON.stringify(appData));
+  } catch (e) {
+    alert('El navegador alcanzó el límite de almacenamiento local.');
+  }
+
+  fetch(`${SUPABASE_URL}/rest/v1/sorpresa_estado?id=eq.principal`, {
+    method: 'PATCH',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=minimal'
+    },
+    body: JSON.stringify({ datos: appData })
+  }).catch((err) => {
+    console.error('Error guardando en Supabase:', err);
+  });
+}
+
 
     function compressPhoto(file, cb) {
       const reader = new FileReader();
@@ -1412,6 +1429,31 @@
 
     createFloatingHearts();
     renderAll();
+    async function loadDataFromCloud() {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/sorpresa_estado?id=eq.principal&select=datos`,
+      {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (rows && rows.length > 0 && rows[0].datos && Object.keys(rows[0].datos).length > 0) {
+      appData = { ...defaultData, ...rows[0].datos };
+      localStorage.setItem('sorpresaPololaData', JSON.stringify(appData));
+      renderAll();
+    }
+  } catch (err) {
+    console.error('Error cargando desde Supabase:', err);
+  }
+}
+
+loadDataFromCloud();
+
     updateTimer();
     setInterval(updateTimer, 1000);
   </script>
