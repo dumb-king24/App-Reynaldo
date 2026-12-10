@@ -832,6 +832,8 @@
   </style>
 </head>
 <body>
+  <audio id="bg-music" src="./cancion.mp3" loop preload="auto"></audio>
+
 
   <!-- Corazones flotantes -->
   <div class="floating-hearts" id="hearts-bg"></div>
@@ -1142,9 +1144,15 @@
     }
 
     function openSurprise() {
-      document.getElementById('intro-overlay').classList.add('hidden');
-      launchConfetti();
-    }
+  document.getElementById('intro-overlay').classList.add('hidden');
+  const music = document.getElementById('bg-music');
+  if (music) {
+    music.volume = 0.5;
+    music.play().catch(() => {});
+  }
+  launchConfetti();
+}
+
 
     function updateTimer() {
       const start = new Date(appData.startDate + 'T00:00:00');
